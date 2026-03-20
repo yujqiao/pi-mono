@@ -29,7 +29,7 @@ import { SettingsManager } from "./core/settings-manager.js";
 import { printTimings, time } from "./core/timings.js";
 import { allTools } from "./core/tools/index.js";
 import { runMigrations, showDeprecationWarnings } from "./migrations.js";
-import { InteractiveMode, runPrintMode, runRpcMode } from "./modes/index.js";
+import { InteractiveMode, runPrintMode, runRpcMode, startRpcSocket } from "./modes/index.js";
 import { initTheme, stopThemeWatcher } from "./modes/interactive/theme/theme.js";
 
 /**
@@ -833,6 +833,15 @@ export async function main(args: string[]) {
 		if (effectiveThinking !== session.thinkingLevel) {
 			session.setThinkingLevel(effectiveThinking);
 		}
+	}
+
+	// Start RPC socket sidecar if requested (only in interactive/TUI mode)
+	if (parsed.rpcSocket) {
+		if (!isInteractive) {
+			console.error("--rpc-socket is only supported in interactive (TUI) mode.");
+			process.exit(1);
+		}
+		startRpcSocket(session, parsed.rpcSocket);
 	}
 
 	if (mode === "rpc") {

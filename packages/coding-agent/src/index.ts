@@ -271,8 +271,10 @@ export {
 	InteractiveMode,
 	type InteractiveModeOptions,
 	type PrintModeOptions,
+	type RpcSocketServer,
 	runPrintMode,
 	runRpcMode,
+	startRpcSocket,
 } from "./modes/index.js";
 // UI components for extensions
 export {

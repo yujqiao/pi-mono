@@ -25,6 +25,7 @@ export interface Args {
 	session?: string;
 	fork?: string;
 	sessionDir?: string;
+	rpcSocket?: string;
 	models?: string[];
 	tools?: ToolName[];
 	noTools?: boolean;
@@ -94,6 +95,8 @@ export function parseArgs(args: string[], extensionFlags?: Map<string, { type: "
 			result.fork = args[++i];
 		} else if (arg === "--session-dir" && i + 1 < args.length) {
 			result.sessionDir = args[++i];
+		} else if (arg === "--rpc-socket" && i + 1 < args.length) {
+			result.rpcSocket = args[++i];
 		} else if (arg === "--models" && i + 1 < args.length) {
 			result.models = args[++i].split(",").map((s) => s.trim());
 		} else if (arg === "--no-tools") {
@@ -208,6 +211,8 @@ ${chalk.bold("Options:")}
   --fork <path>                  Fork specific session file or partial UUID into a new session
   --session-dir <dir>            Directory for session storage and lookup
   --no-session                   Don't save session (ephemeral)
+  --rpc-socket <path>            Start RPC socket server alongside the current mode
+                                 Exposes the RPC protocol on a Unix domain socket
   --models <patterns>            Comma-separated model patterns for Ctrl+P cycling
                                  Supports globs (anthropic/*, *sonnet*) and fuzzy matching
   --no-tools                     Disable all built-in tools
