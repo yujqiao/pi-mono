@@ -48,7 +48,7 @@ export async function runRpcMode(session: AgentSession): Promise<never> {
 		rawStdoutWrite(serializeJsonLine(obj));
 	};
 
-	const errorResponse = (id: string | undefined, command: string, message: string): RpcResponse => {
+	const error = (id: string | undefined, command: string, message: string): RpcResponse => {
 		return { id, type: "response", command, success: false, error: message };
 	};
 
@@ -311,7 +311,7 @@ export async function runRpcMode(session: AgentSession): Promise<never> {
 	const handleCommand = createRpcCommandHandler({
 		session,
 		isSidecar: false,
-		onPromptError: (id, msg) => output(errorResponse(id, "prompt", msg)),
+		onPromptError: (id, msg) => output(error(id, "prompt", msg)),
 	});
 
 	/**
@@ -356,7 +356,7 @@ export async function runRpcMode(session: AgentSession): Promise<never> {
 			// Check for deferred shutdown request (idle between commands)
 			await checkShutdownRequested();
 		} catch (e: any) {
-			output(errorResponse(undefined, "parse", `Failed to parse command: ${e.message}`));
+			output(error(undefined, "parse", `Failed to parse command: ${e.message}`));
 		}
 	};
 
